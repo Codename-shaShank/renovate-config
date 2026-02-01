@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits",
+    ":prHourlyLimit2",
+    ":prConcurrentLimit5"
+  ],
+
+  "timezone": "Asia/Kolkata",
+
+  "labels": ["dependencies", "renovate"],
+
+  "assignees": ["Codename-shaShank"],
+
+  "rangeStrategy": "auto",
+
+  "rebaseWhen": "behind-base-branch",
+
+  "packageRules": [
+    {
+      "matchManagers": ["bundler"],
+      "groupName": "ruby dependencies",
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "matchManagers": ["npm"],
+      "groupName": "frontend dependencies",
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "matchManagers": ["dockerfile", "docker-compose"],
+      "groupName": "docker dependencies"
+    },
+    {
+      "matchManagers": ["maven"],
+      "groupName": "java dependencies"
+    },
+
+    {
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
